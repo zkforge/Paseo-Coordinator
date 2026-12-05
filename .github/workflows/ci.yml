@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      paseo_ref:
+        description: "getpaseo/paseo commit or branch for the end-to-end tests"
+        required: false
+
+jobs:
+  check:
+    name: Typecheck, lint, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - name: Benchmark script still runs (offline estimate)
+        run: BENCH_TURNS=10 npm run bench
+
+  upstream-e2e:
+    name: End-to-end on unmodified Paseo
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Server end-to-end tests inside getpaseo/paseo
+        env:
+          PASEO_REF: ${{ inputs.paseo_ref }}
+        run: |
+          if [ -z "$PASEO_REF" ]; then unset PASEO_REF; fi
+          scripts/upstream-e2e.sh

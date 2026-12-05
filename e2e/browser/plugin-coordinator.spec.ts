@@ -1,3 +1,4 @@
+// Runs inside a checkout of getpaseo/paseo: scripts/upstream-e2e.sh copies it next to Paseo's own tests.
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";

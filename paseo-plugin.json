@@ -1,1 +1,11 @@
-{ "id": "coordinator", "requirements": { "paseo": ">=0.19.0" } }
+{
+  "id": "coordinator",
+  "name": "Coordinator",
+  "description": "A persistent project coordinator that splits work into parallel agent threads and reports back on a thread board.",
+  "media": [
+    "docs/screenshots/board.png",
+    "docs/screenshots/decision.png",
+    "docs/screenshots/context.png"
+  ],
+  "requirements": { "paseo": ">=0.19.1" }
+}

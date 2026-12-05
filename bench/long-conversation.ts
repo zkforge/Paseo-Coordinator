@@ -1,8 +1,8 @@
 /**
  * Long-conversation benchmark for the coordinator's context compaction.
  *
- *   npx tsx plugins/coordinator/bench/long-conversation.ts            # offline estimate
- *   ANTHROPIC_API_KEY=... npx tsx plugins/coordinator/bench/long-conversation.ts --api
+ *   npx tsx bench/long-conversation.ts            # offline estimate
+ *   ANTHROPIC_API_KEY=... npx tsx bench/long-conversation.ts --api
  *
  * The same scripted conversation runs through the real CoordinatorSession three times:
  *
@@ -27,7 +27,7 @@
  *   (default)  an offline estimate (CJK ≈ 1 token/char, other text ≈ 3.5 chars/token) and an
  *              extractive stand-in for the summary model. Use it to check the harness, not to quote.
  *
- * Results go to plugins/coordinator/bench/results/<mode>-<date>.{json,md}.
+ * Results go to bench/results/<mode>-<date>.{json,md}.
  */
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";

@@ -1,0 +1,45 @@
+{
+  "name": "paseo-coordinator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A persistent project coordinator and thread board for Paseo, built as a Paseo plugin.",
+  "license": "Apache-2.0",
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "icon.svg",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "server/",
+    "shared/"
+  ],
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "bench": "tsx bench/long-conversation.ts"
+  },
+  "devDependencies": {
+    "@getpaseo/client": "0.19.1-canary.47503627239.1",
+    "@getpaseo/plugin": "0.19.1-canary.47503627239.1",
+    "@getpaseo/protocol": "0.19.1-canary.47503627239.1",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.2.0",
+    "oxfmt": "0.46.0",
+    "oxlint": "1.61.0",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.6",
+    "zod": "^4.4.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

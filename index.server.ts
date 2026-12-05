@@ -117,7 +117,8 @@ export default function contribute(server: PluginServerContext) {
 
   // Batch timeouts and away catch-ups need a clock; events and page heartbeats also re-check.
   const tick = setInterval(() => void router.tick().catch(() => undefined), INBOX_TICK_MS);
-  tick.unref?.();
+  // Node returns a Timeout; React Native's global typings (pulled in by the client SDK) say number.
+  (tick as unknown as { unref?: () => void }).unref?.();
 
   const removers = [
     // An existing agent labelled coord.role=coordinator becomes a coordinator: it gets the

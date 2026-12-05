@@ -1,0 +1,13 @@
+Paseo Coordinator
+Copyright 2026 Zhou Kai
+
+This product is a plugin for Paseo (https://github.com/getpaseo/paseo),
+Copyright (c) 2025-present Mohamed Boudra, licensed under the Apache License,
+Version 2.0. It was first developed inside a fork of Paseo (zkforge/paseo) and
+split out with its git history. It contains no copy of Paseo's source code; the
+end-to-end tests in e2e/ run against an unmodified Paseo checkout and use its
+test harness there (see scripts/upstream-e2e.sh).
+
+Paseo's plugin SDK packages (@getpaseo/plugin, @getpaseo/client,
+@getpaseo/protocol) are development dependencies only; at runtime Paseo
+supplies them.

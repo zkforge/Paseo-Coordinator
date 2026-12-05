@@ -1,3 +1,4 @@
+// Runs inside a checkout of getpaseo/paseo: scripts/upstream-e2e.sh copies it next to Paseo's own tests.
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { mkdir, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
